@@ -18,16 +18,21 @@ just a stinging, true piece of developer life in second person.
 
 import os
 
-ENTRY = (
-    "This week the planets align so the only test that fails "
-    "is the one you swore you never touched."
-)
+# The line is built from two beats: the straight horoscope setup and
+# the punchline that turns it into a developer confession.
+SETUP = "This week the planets align so the only test that fails "
+PUNCHLINE = "is the one you swore you never touched."
+
+
+def build_entry() -> str:
+    """Assemble the one-line horoscope from its two beats."""
+    return SETUP + PUNCHLINE
 
 
 def main() -> None:
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(ENTRY)
+        f.write(build_entry())
 
 
 if __name__ == "__main__":
